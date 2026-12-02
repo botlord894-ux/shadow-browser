@@ -6,18 +6,17 @@ plugins {
 
 android {
     namespace = "com.shadowbrowser.app"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.shadowbrowser.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
     buildTypes {
         release {
-            isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            isMinifyEnabled = false
             // Signing config is injected by CI from GitHub Secrets. Never commit keystores.
         }
     }
@@ -37,5 +36,5 @@ dependencies {
     implementation(libs.compose.icons)
     implementation(libs.activity.compose)
     implementation(libs.navigation.compose)
-    // Step 2: GeckoView + shadow-core (Rust via UniFFI)
+    implementation(libs.geckoview)
 }
