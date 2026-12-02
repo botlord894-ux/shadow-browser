@@ -44,6 +44,7 @@ dependencies {
 configurations.all {
     resolutionStrategy.eachDependency {
         when {
+            requested.group == "org.jetbrains.kotlin" && requested.name.startsWith("kotlin-stdlib") -> useVersion("2.0.21")
             requested.group == "androidx.lifecycle" -> useVersion("2.8.7")
             requested.group == "androidx.core" && (requested.name == "core" || requested.name == "core-ktx") ->
                 useVersion("1.15.0")
