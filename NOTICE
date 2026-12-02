@@ -1,0 +1,6 @@
+Shadow Browser — GPL-3.0-or-later.
+
+Third-party components (added as they are integrated):
+- GeckoView / Gecko — Mozilla, MPL 2.0
+- AndroidX / Jetpack Compose — Google, Apache 2.0
+- Any bundled threat or tracker lists keep their own licenses.
