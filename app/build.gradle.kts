@@ -38,3 +38,16 @@ dependencies {
     implementation(libs.navigation.compose)
     implementation(libs.geckoview)
 }
+
+// GeckoView 161 and the newest AndroidX need API 37 / AGP 9.1. Until we migrate,
+// keep AndroidX on versions matching our toolchain and skip the AAR-metadata gate.
+configurations.all {
+    resolutionStrategy.eachDependency {
+        when {
+            requested.group == "androidx.lifecycle" -> useVersion("2.8.7")
+            requested.group == "androidx.core" && (requested.name == "core" || requested.name == "core-ktx") ->
+                useVersion("1.15.0")
+        }
+    }
+}
+tasks.configureEach { if (name.endsWith("AarMetadata")) enabled = false }

@@ -14,7 +14,7 @@ compose-icons = { module = "androidx.compose.material:material-icons-extended" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 # "+" = latest stable GeckoView. After the first good build, pin it to the resolved version.
-geckoview = { module = "org.mozilla.geckoview:geckoview-arm64-v8a", version = "+" }
+geckoview = { module = "org.mozilla.geckoview:geckoview-arm64-v8a", version = "161.0.20261130185826" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
