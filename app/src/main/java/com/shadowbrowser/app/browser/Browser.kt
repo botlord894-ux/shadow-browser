@@ -160,7 +160,7 @@ object Browser {
                 securityInfo: GeckoSession.ProgressDelegate.SecurityInformation,
             ) {
                 tab.secure = securityInfo.isSecure
-                tab.issuer = securityInfo.issuerCommonName
+                tab.issuer = securityInfo.certificate?.issuerX500Principal?.name?.split(",")?.firstOrNull { it.startsWith("CN=") }?.removePrefix("CN=")
             }
         }
         session.contentDelegate = object : GeckoSession.ContentDelegate {
